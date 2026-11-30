@@ -1,0 +1,30 @@
+{
+  "started": "2026-11-30T12:42:18.483111+00:00",
+  "last_resumed": "2026-11-30T12:51:34.951632+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "llm_settings": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": null,
+    "thinking_level": "low",
+    "seed": 7,
+    "max_output_tokens": 2048,
+    "requests_per_minute": 8
+  },
+  "index_settings": {
+    "retriever": "bm25",
+    "dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunk_words": 250,
+    "chunk_overlap": 50,
+    "top_k": 5
+  },
+  "input_hashes": {
+    "preregistration": "52d6136cb00f6a947003bc972b0223e011dfb05deac675e1279c24f0cb39c4ff",
+    "questions": "2d85acab21c345f2f02ad66fd6d163b148108c64392c131b7d4670eb21247391",
+    "prompts": "d9a84f28eec1ddc7d7d4020a643f73a64fe3cafe77213452947d06f7e33e81fd",
+    "config": "dc75cb2d7a6cc96ff3efcc6d0fcfff7dfc3758b7e133f5fc675d6b74e11e90d7"
+  },
+  "n_questions": 30,
+  "pilot": false
+}
