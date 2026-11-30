@@ -1,0 +1,23 @@
+# API keys
+.env
+
+# Raw downloads can be rebuilt with step 1, chunks with step 2
+data/raw/
+data/processed/
+
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Excel lock files
+~$*.xlsx

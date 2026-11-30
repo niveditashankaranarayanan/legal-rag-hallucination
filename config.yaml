@@ -1,0 +1,62 @@
+# All settings for the study live here. Freeze this file (with the
+# preregistration) before running step 4; its hash is recorded in every run.
+
+seed: 20261124
+
+corpus:
+  court: nyappdiv            # CourtListener court ID (step 1 checks it exists)
+  filed_after: "2026-05-01"  # pick a window after the model's knowledge cutoff
+  filed_before: "2026-10-31"
+  weeks_to_sample: 10        # stage 1: seeded random weeks inside the window
+  max_per_week: 1000         # list every case in a chosen week (about 7 search pages)
+  n_opinions: 240            # stage 2: random sample kept from the pooled weeks
+  min_words: 250             # skip very short orders that have little to ask about
+  requests_per_minute: 12    # free accounts: 5/min, 50/hour, 125/day; Tier 2: 15/min, 150/hour, 600/day
+  max_wait_seconds: 600      # longer waits (hourly or daily cap): save progress and stop
+
+index:
+  retriever: bm25            # bm25 (default) or dense (needs sentence-transformers)
+  dense_model: sentence-transformers/all-MiniLM-L6-v2
+  chunk_words: 250
+  chunk_overlap: 50
+  top_k: 5
+
+# Free tier only: no billing account is needed or wanted. Free-tier daily
+# limits are per project and per model; Flash-Lite models allow far more
+# requests per day than Flash. Check your live limits at
+# https://aistudio.google.com/rate-limit before running step 4.
+
+llm:                         # the model being evaluated
+  provider: gemini           # gemini, or mock (pipeline tests only, never for results)
+  model: gemini-3.5-flash-lite   # check https://ai.google.dev/gemini-api/docs/models
+  temperature: null          # null = model default; Google advises the default for Gemini 3
+  thinking_level: low        # Gemini 3 models only; set to null for older models
+  seed: 7
+  max_output_tokens: 2048   # thinking tokens count toward this limit
+  requests_per_minute: 8     # free tier allows about 10 per minute for Flash-Lite
+
+judge:                       # automated grader in step 7
+  provider: gemini
+  model: gemini-3.1-flash-lite   # a different model: its own free quota, less self-grading bias
+  temperature: null
+  thinking_level: low
+  seed: 7
+  max_output_tokens: 1024
+  requests_per_minute: 8
+
+grading:
+  regrade_fraction: 0        # self-regrade not used; the second grader is the reliability check
+  second_grader_n: 30        # items sent to the second grader
+
+analysis:
+  bootstrap_reps: 5000
+  ci_level: 0.95
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  benchmark: data/benchmark
+  runs: runs
+  grading: grading
+  results: results
+  preregistration: PREREGISTRATION.md
